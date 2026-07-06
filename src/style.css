@@ -1,0 +1,240 @@
+:root {
+  color-scheme: light;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  line-height: 1.4;
+  font-weight: 400;
+  background:
+    radial-gradient(circle at top left, rgba(255, 214, 153, 0.45), transparent 30%),
+    radial-gradient(circle at right center, rgba(103, 232, 249, 0.35), transparent 28%),
+    linear-gradient(180deg, #f6efe1 0%, #f1e7d4 100%);
+  color: #172033;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+button,
+output {
+  font: inherit;
+}
+
+#app {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-shell {
+  width: min(1080px, calc(100vw - 20px));
+  height: 100vh;
+  max-height: 100vh;
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  padding: 0.65rem 0;
+  overflow: hidden;
+}
+
+.top-panel,
+.controls-panel {
+  width: 100%;
+}
+
+.top-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.info-card,
+.control-group,
+.stage-panel {
+  border: 1px solid rgba(23, 32, 51, 0.14);
+  background: rgba(255, 251, 244, 0.78);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 14px 32px rgba(128, 91, 45, 0.12);
+}
+
+.info-card {
+  border-radius: 18px;
+  padding: 0.7rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.info-card__label,
+.control-group__label,
+.eyebrow {
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #7c5b2e;
+}
+
+.info-card__value {
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  color: #172033;
+}
+
+.stage-panel {
+  width: 100%;
+  border-radius: 24px;
+  padding: 0.8rem;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.65rem;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.stage-panel__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.stage-panel__header h1 {
+  margin: 0.05rem 0 0;
+  font-size: clamp(1.55rem, 2.6vw, 2.5rem);
+  line-height: 0.98;
+}
+
+.stage-panel__hint {
+  margin: 0;
+  max-width: 24rem;
+  color: #44506a;
+  font-size: 0.92rem;
+}
+
+.eyebrow {
+  margin: 0;
+}
+
+.canvas-frame {
+  height: 100%;
+  min-height: 0;
+  border-radius: 22px;
+  padding: 0.55rem;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.32)),
+    repeating-linear-gradient(
+      135deg,
+      rgba(124, 91, 46, 0.05) 0,
+      rgba(124, 91, 46, 0.05) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+}
+
+.canvas-host {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.pixi-canvas,
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.controls-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.control-group {
+  border-radius: 18px;
+  padding: 0.7rem 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.control-group__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.control-button {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: none;
+  border-radius: 999px;
+  background: #172033;
+  color: #fff8ea;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    background-color 120ms ease;
+}
+
+.control-button:hover {
+  background: #23304d;
+  transform: translateY(-1px);
+}
+
+.control-button:active {
+  transform: translateY(0);
+}
+
+.control-value {
+  min-width: 4.4rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #172033;
+}
+
+@media (max-width: 820px) {
+  .top-panel,
+  .controls-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-panel__header,
+  .control-group {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .control-group__actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    width: min(100vw - 12px, 1080px);
+    padding: 0.35rem 0;
+    gap: 0.5rem;
+  }
+
+  .stage-panel {
+    padding: 0.6rem;
+  }
+}
