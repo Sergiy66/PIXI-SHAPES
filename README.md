@@ -100,20 +100,6 @@ Typical deployment flow:
 
 ## Screenshots
 
-Add project screenshots here after running the app locally:
-
-```text
-docs/screenshots/
-```
-
-Suggested files:
-
-- `docs/screenshots/main-scene.png`
-- `docs/screenshots/mobile-layout.png`
-
-Then reference them in this section, for example:
-
-```md
 ![Main scene](docs/screenshots/main-scene.png)
-![Mobile layout](docs/screenshots/mobile-layout.png)
-```
+![Gameplay](docs/screenshots/gameplay.png)
+
