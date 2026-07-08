@@ -2,12 +2,11 @@ import { Application, Container, Graphics, Rectangle, type FederatedPointerEvent
 import {
   AREA_ASPECT_RATIO,
   AREA_BORDER_COLOR,
+  AREA_FRAME_PADDING,
   AREA_FILL_COLOR,
   AREA_MAX_HEIGHT,
   AREA_MAX_WIDTH,
-  AREA_MIN_HEIGHT,
-  AREA_MIN_WIDTH,
-  AREA_PADDING,
+  AREA_PARENT_WIDTH_RATIO,
   AREA_SHADOW_COLOR,
   BACKGROUND_COLOR,
   DEBUG_LAYER_ALPHA,
@@ -18,6 +17,7 @@ import { ShapeView } from './ShapeView';
 
 export class GameView {
   private readonly host: HTMLElement;
+  private readonly arenaHost: HTMLElement;
   private readonly app = new Application();
   private readonly stageRoot = new Container();
   private readonly areaContainer = new Container();
@@ -32,10 +32,13 @@ export class GameView {
 
   private areaPointerDownHandler: ((x: number, y: number) => void) | null = null;
   private shapePointerDownHandler: ((shapeId: string) => void) | null = null;
-  private areaSize: AreaSize = { width: AREA_MIN_WIDTH, height: AREA_MIN_HEIGHT };
+  private areaSize: AreaSize = { width: AREA_MAX_WIDTH, height: AREA_MAX_HEIGHT };
 
   public constructor(host: HTMLElement) {
     this.host = host;
+    const stageHost = host.closest<HTMLElement>('[data-role="canvas-stage"]') ?? host;
+
+    this.arenaHost = host.closest<HTMLElement>('[data-role="canvas-arena"]') ?? stageHost;
     this.resizeObserver = new ResizeObserver(() => this.resize());
   }
 
@@ -71,8 +74,9 @@ export class GameView {
     });
 
     this.debugLayer.alpha = DEBUG_LAYER_ALPHA;
+    this.app.renderer.background.color = BACKGROUND_COLOR;
 
-    this.resizeObserver.observe(this.host);
+    this.resizeObserver.observe(this.arenaHost);
     this.resize();
   }
 
@@ -132,27 +136,35 @@ export class GameView {
   }
 
   private resize(): void {
-    const width = Math.max(this.host.clientWidth, 1);
-    const height = Math.max(this.host.clientHeight, 1);
-
-    this.app.renderer.resize(width, height);
-
-    const availableWidth = Math.max(width - AREA_PADDING * 2, AREA_MIN_WIDTH);
-    const availableHeight = Math.max(height - AREA_PADDING * 2, AREA_MIN_HEIGHT);
-
-    let areaWidth = clamp(availableWidth, AREA_MIN_WIDTH, AREA_MAX_WIDTH);
-    let areaHeight = areaWidth / AREA_ASPECT_RATIO;
-
-    if (areaHeight > availableHeight) {
-      areaHeight = clamp(availableHeight, AREA_MIN_HEIGHT, AREA_MAX_HEIGHT);
-      areaWidth = areaHeight * AREA_ASPECT_RATIO;
-    }
-
-    areaHeight = clamp(areaHeight, AREA_MIN_HEIGHT, AREA_MAX_HEIGHT);
-    areaWidth = clamp(areaWidth, AREA_MIN_WIDTH, AREA_MAX_WIDTH);
+    const availableWidth = Math.max(this.arenaHost.clientWidth, 1);
+    const availableHeight = Math.max(this.arenaHost.clientHeight, 1);
+    const maxContentWidth = Math.max(availableWidth - AREA_FRAME_PADDING * 2, 1);
+    const maxContentHeight = Math.max(availableHeight - AREA_FRAME_PADDING * 2, 1);
+    const areaWidth = clamp(
+      Math.floor(
+        Math.min(
+          maxContentWidth * AREA_PARENT_WIDTH_RATIO,
+          maxContentWidth,
+          maxContentHeight * AREA_ASPECT_RATIO,
+          AREA_MAX_WIDTH,
+          AREA_MAX_HEIGHT * AREA_ASPECT_RATIO,
+        ),
+      ),
+      1,
+      AREA_MAX_WIDTH,
+    );
+    const areaHeight = clamp(Math.floor(areaWidth / AREA_ASPECT_RATIO), 1, AREA_MAX_HEIGHT);
 
     this.areaSize = { width: areaWidth, height: areaHeight };
-    this.stageRoot.position.set((width - areaWidth) / 2, (height - areaHeight) / 2);
+
+    this.arenaHost.style.setProperty('--play-area-width', `${areaWidth}px`);
+    this.arenaHost.style.setProperty('--play-area-height', `${areaHeight}px`);
+    this.arenaHost.style.setProperty('--play-stage-width', `${areaWidth + AREA_FRAME_PADDING * 2}px`);
+    this.arenaHost.style.setProperty('--play-stage-height', `${areaHeight + AREA_FRAME_PADDING * 2}px`);
+    this.arenaHost.style.setProperty('--play-stage-padding', `${AREA_FRAME_PADDING}px`);
+
+    this.app.renderer.resize(areaWidth, areaHeight);
+    this.stageRoot.position.set(0, 0);
     this.drawArea();
   }
 
@@ -161,8 +173,8 @@ export class GameView {
 
     this.areaShadow
       .clear()
-      .rect(16, 18, width, height)
-      .fill({ color: AREA_SHADOW_COLOR, alpha: 0.18 });
+      .rect(0, 0, width, height)
+      .stroke({ color: AREA_SHADOW_COLOR, width: 1, alpha: 0.2 });
 
     this.areaGraphic
       .clear()
@@ -175,7 +187,6 @@ export class GameView {
     this.backgroundLayer.eventMode = 'passive';
     this.backgroundLayer.hitArea = new Rectangle(0, 0, width, height);
     this.shapesLayer.hitArea = new Rectangle(0, 0, width, height);
-    this.app.renderer.background.color = BACKGROUND_COLOR;
   }
 }
 

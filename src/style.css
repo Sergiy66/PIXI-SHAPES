@@ -93,6 +93,7 @@ output {
 
 .stage-panel {
   width: 100%;
+  min-width: 0;
   border-radius: 24px;
   padding: 0.8rem;
   display: grid;
@@ -127,10 +128,18 @@ output {
 }
 
 .canvas-frame {
+  --play-area-width: 100%;
+  --play-area-height: 100%;
+  --play-stage-width: 100%;
+  --play-stage-height: 100%;
+  --play-stage-padding: 14px;
   height: 100%;
+  min-width: 0;
   min-height: 0;
-  border-radius: 22px;
-  padding: 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.32)),
     repeating-linear-gradient(
@@ -142,12 +151,34 @@ output {
     );
 }
 
-.canvas-host {
-  width: 100%;
-  height: 100%;
+.canvas-stage {
+  width: min(100%, var(--play-stage-width));
+  height: min(100%, var(--play-stage-height));
+  min-width: 0;
   min-height: 0;
-  border-radius: 18px;
+  flex: 0 0 auto;
+  border-radius: 22px;
+  padding: var(--play-stage-padding);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
+  border: 1px solid rgba(23, 32, 51, 0.08);
+  background:
+    linear-gradient(180deg, rgba(244, 239, 228, 0.96), rgba(237, 228, 209, 0.92)),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.08));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 16px 30px rgba(120, 87, 42, 0.12);
+}
+
+.canvas-host {
+  width: var(--play-area-width);
+  height: var(--play-area-height);
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  background: #fbfdff;
 }
 
 .pixi-canvas,
@@ -236,5 +267,9 @@ canvas {
 
   .stage-panel {
     padding: 0.6rem;
+  }
+
+  .canvas-stage {
+    border-radius: 18px;
   }
 }

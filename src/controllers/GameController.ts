@@ -16,7 +16,7 @@ export class GameController {
 
   private spawnAccumulator = 0;
   private nextShapeId = 1;
-
+ 
   public constructor(gameState: GameStateModel, gameView: GameView, uiView: UiView) {
     this.gameState = gameState;
     this.gameView = gameView;

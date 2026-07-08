@@ -10,11 +10,13 @@ export const MIN_SPAWN_RATE = 0;
 export const MAX_SPAWN_RATE = 12;
 
 export const AREA_ASPECT_RATIO = 4 / 3;
+export const AREA_PARENT_WIDTH_RATIO = 0.9;
 export const AREA_MIN_WIDTH = 280;
 export const AREA_MAX_WIDTH = 920;
 export const AREA_MIN_HEIGHT = 240;
 export const AREA_MAX_HEIGHT = 560;
 export const AREA_PADDING = 12;
+export const AREA_FRAME_PADDING = 14;
 
 export const BACKGROUND_COLOR = 0xf4efe4;
 export const AREA_FILL_COLOR = 0xfbfdff;

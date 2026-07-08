@@ -29,15 +29,16 @@ export class App {
         <main class="stage-panel">
           <div class="stage-panel__header">
             <div>
-              <p class="eyebrow">PixiJS Test Task</p>
               <h1>${APP_TITLE}</h1>
             </div>
             <p class="stage-panel__hint">
               Click inside the white area to spawn a shape. Click a shape to remove it.
             </p>
           </div>
-          <div class="canvas-frame">
-            <div class="canvas-host" data-role="canvas-host"></div>
+          <div class="canvas-frame" data-role="canvas-arena">
+            <div class="canvas-stage" data-role="canvas-stage">
+              <div class="canvas-host" data-role="canvas-host"></div>
+            </div>
           </div>
         </main>
 
